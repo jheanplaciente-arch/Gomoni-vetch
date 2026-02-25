@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gomoniiii Vetch Sparkle</title>
+    <!-- Importing a fancy script font from Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0d0d0d;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .fancy-text {
+            font-size: 6rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sparkle Styling */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 15px white;
+            animation: sparkle-anim 1s linear infinite;
+        }
+
+        @keyframes sparkle-anim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fancy-text">gomoniiii vetch</div>
+
+    <script>
+        // Function to create sparkles randomly around the text
+        function createSparkle() {
+            const sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+            
+            // Randomly position the sparkles around the center
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            sparkle.style.left = x + "px";
+            sparkle.style.top = y + "px";
+            
+            // Randomly vary sparkle size
+            const size = Math.random() * 8 + 2;
+            sparkle.style.width = size + "px";
+            sparkle.style.height = size + "px";
+
+            document.body.appendChild(sparkle);
+
+            // Remove sparkle after animation finishes
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+
+        // Generate a new sparkle every 100ms
+        setInterval(createSparkle, 100);
+    </script>
+</body>
+</html>
